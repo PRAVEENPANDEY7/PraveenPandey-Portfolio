@@ -1,18 +1,17 @@
 /* ==========================================================================
-   PRAVEEN PANDEY — CLEAN EDITORIAL PORTFOLIO (v9)
+   PRAVEEN PANDEY — THREE.JS FLOATING SPATIAL PORTFOLIO (v10)
    ========================================================================== */
 
 :root {
-  --bg: #0b0d11;
-  --surface: #12151c;
-  --border: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(255, 255, 255, 0.2);
-  --text: #f1f5f9;
-  --text-secondary: #cbd5e1;
-  --muted: #8b94a5;
-  --accent: #60a5fa;
-  --accent-bg: rgba(96, 165, 250, 0.1);
-  --live: #34d399;
+  --bg: #05070d;
+  --border: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(56, 189, 248, 0.42);
+  --text: #f3f5f9;
+  --text-secondary: #c4ccd9;
+  --muted: #8892a6;
+  --accent: #38bdf8;
+  --accent-indigo: #818cf8;
+  --live: #2dd4bf;
 }
 
 *,
@@ -38,6 +37,16 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+#three-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  display: block;
+}
+
 a {
   color: inherit;
 }
@@ -50,15 +59,15 @@ a {
 }
 
 /* ==========================================================================
-   HEADER & NAVIGATION
+   HEADER & NAVIGATION (TRANSPARENT OVER 3D CANVAS)
    ========================================================================== */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(11, 13, 17, 0.86);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(5, 7, 13, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
 
@@ -71,7 +80,7 @@ a {
 }
 
 .brand {
-  font-size: 15px;
+  font-size: 15.5px;
   font-weight: 700;
   letter-spacing: -0.01em;
   text-decoration: none;
@@ -90,28 +99,29 @@ a {
   font-weight: 500;
   color: var(--muted);
   text-decoration: none;
-  transition: color 0.15s ease;
+  transition: color 0.2s ease, transform 0.2s ease;
   white-space: nowrap;
 }
 
 .site-nav a:hover,
 .site-nav a.active {
-  color: var(--text);
+  color: var(--accent);
 }
 
 .site-nav .nav-cta {
-  color: var(--text);
-  background: var(--surface);
+  color: var(--accent);
+  background: transparent;
   border: 1px solid var(--border-strong);
-  padding: 6px 13px;
-  border-radius: 6px;
+  padding: 6px 14px;
+  border-radius: 9999px;
   font-size: 13px;
-  transition: border-color 0.15s ease, background 0.15s ease;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 .site-nav .nav-cta:hover {
-  border-color: var(--accent);
-  background: var(--accent-bg);
+  background: var(--accent);
+  color: #05070d;
+  transform: translateY(-1px);
 }
 
 .menu-toggle {
@@ -122,45 +132,68 @@ a {
   height: 40px;
   background: transparent;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 8px;
   color: var(--text);
   cursor: pointer;
 }
 
 /* ==========================================================================
-   HERO
+   FLOATABLE INTERACTION PHYSICS
+   ========================================================================== */
+.floatable {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+  will-change: transform;
+}
+
+.floatable:hover {
+  transform: translateY(-6px);
+}
+
+.floatable-subtle {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.floatable-subtle:hover {
+  transform: translateY(-3px);
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+/* ==========================================================================
+   HERO (BORDERLESS & FLOATING)
    ========================================================================== */
 .hero {
-  padding: 56px 0 44px;
+  padding: 60px 0 46px;
   border-bottom: 1px solid var(--border);
 }
 
 .hero-header {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 28px;
   margin-bottom: 24px;
 }
 
-.portrait-wrap {
-  width: 104px;
-  height: 104px;
+.portrait-float {
+  width: 124px;
+  height: 124px;
   flex-shrink: 0;
-  border-radius: 14px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  overflow: hidden;
+  background: transparent;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
+  animation: gentleFloat 6s ease-in-out infinite;
 }
 
-.portrait-wrap img {
+.portrait-float img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center top;
+  object-fit: contain;
   display: block;
+  filter: drop-shadow(0 16px 28px rgba(56, 189, 248, 0.2));
 }
 
 .hero-identity {
@@ -172,27 +205,31 @@ a {
   font-size: 12px;
   color: var(--accent);
   margin-bottom: 6px;
+  letter-spacing: 0.04em;
 }
 
 .hero-identity h1 {
-  font-size: clamp(1.85rem, 4vw, 2.5rem);
+  font-size: clamp(2rem, 4.4vw, 2.75rem);
   font-weight: 700;
   letter-spacing: -0.025em;
-  line-height: 1.15;
-  margin-bottom: 6px;
+  line-height: 1.12;
+  margin-bottom: 8px;
+  color: var(--text);
 }
 
 .role-line {
   font-size: 15.5px;
-  color: var(--muted);
+  color: var(--accent-indigo);
+  font-weight: 500;
 }
 
 .bio {
   font-size: 16px;
   color: var(--text-secondary);
   max-width: 760px;
-  line-height: 1.7;
-  margin-bottom: 24px;
+  line-height: 1.72;
+  margin-bottom: 26px;
+  text-shadow: 0 1px 12px rgba(5, 7, 13, 0.9);
 }
 
 .hero-links {
@@ -200,7 +237,7 @@ a {
   flex-wrap: wrap;
   align-items: center;
   gap: 12px 18px;
-  margin-bottom: 36px;
+  margin-bottom: 40px;
 }
 
 .btn-solid,
@@ -211,19 +248,19 @@ a {
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
-  padding: 10px 18px;
-  border-radius: 7px;
-  transition: all 0.15s ease;
+  padding: 10px 20px;
+  border-radius: 9999px;
+  transition: transform 0.25s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
 .btn-solid {
-  background: var(--text);
-  color: var(--bg);
+  background: var(--accent);
+  color: #05070d;
 }
 
 .btn-solid:hover {
-  background: #ffffff;
-  opacity: 0.92;
+  background: #7dd3fc;
+  transform: translateY(-2px);
 }
 
 .btn-outline {
@@ -234,7 +271,8 @@ a {
 
 .btn-outline:hover {
   border-color: var(--accent);
-  background: var(--accent-bg);
+  color: var(--accent);
+  transform: translateY(-2px);
 }
 
 .text-link {
@@ -243,32 +281,32 @@ a {
   color: var(--muted);
   text-decoration: none;
   padding: 6px 2px;
-  transition: color 0.15s ease;
+  transition: color 0.2s ease, transform 0.2s ease;
 }
 
 .text-link:hover {
   color: var(--accent);
+  transform: translateY(-1px);
 }
 
 .metrics-bar {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  padding-top: 24px;
   border-top: 1px solid var(--border);
-  border-left: 1px solid var(--border);
 }
 
 .metric-item {
-  padding: 16px 18px;
-  border-right: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  background: rgba(18, 21, 28, 0.55);
+  background: transparent;
+  padding: 4px 0;
 }
 
 .metric-item dt {
   font-family: "JetBrains Mono", monospace;
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 500;
-  color: var(--text);
+  color: var(--accent);
   margin-bottom: 4px;
 }
 
@@ -282,13 +320,13 @@ a {
    SECTIONS
    ========================================================================== */
 .section {
-  padding: 44px 0;
+  padding: 48px 0;
   border-bottom: 1px solid var(--border);
   scroll-margin-top: 72px;
 }
 
 .section-head {
-  margin-bottom: 24px;
+  margin-bottom: 26px;
 }
 
 .section-head h2 {
@@ -296,17 +334,17 @@ a {
   font-family: "JetBrains Mono", monospace;
   font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--muted);
+  letter-spacing: 0.1em;
+  color: var(--accent-indigo);
 }
 
 /* ==========================================================================
-   EXPERIENCE
+   EXPERIENCE (OPEN EDITORIAL ROWS)
    ========================================================================== */
 .exp-list {
   display: flex;
   flex-direction: column;
-  gap: 36px;
+  gap: 38px;
 }
 
 .exp-row {
@@ -329,7 +367,7 @@ a {
 }
 
 .exp-org {
-  font-size: 15px;
+  font-size: 15.5px;
   font-weight: 600;
   color: var(--text);
   margin-bottom: 6px;
@@ -347,12 +385,6 @@ a {
   font-weight: 700;
   color: var(--text);
   margin-bottom: 14px;
-}
-
-.muted-role {
-  font-weight: 500;
-  color: var(--muted);
-  font-size: 15px;
 }
 
 .exp-block {
@@ -374,7 +406,7 @@ a {
   font-family: "JetBrains Mono", monospace;
   font-size: 12px;
   font-weight: 400;
-  color: var(--muted);
+  color: var(--live);
 }
 
 .exp-body ul {
@@ -389,90 +421,88 @@ a {
   padding-left: 16px;
   font-size: 14.5px;
   color: var(--text-secondary);
-  line-height: 1.6;
+  line-height: 1.62;
+  text-shadow: 0 1px 10px rgba(5, 7, 13, 0.9);
 }
 
 .exp-body li::before {
   content: "–";
   position: absolute;
   left: 0;
-  color: var(--muted);
+  color: var(--accent);
 }
 
 /* ==========================================================================
-   PROJECTS
+   PROJECTS (NO CARD BACKGROUND — FLOATING OPEN ITEMS)
    ========================================================================== */
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: 32px 36px;
 }
 
 .project-item {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 22px;
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--border);
+  padding: 20px 0 8px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  transition: border-color 0.15s ease;
+  gap: 10px;
 }
 
 .project-item:hover {
-  border-color: var(--border-strong);
+  border-top-color: var(--accent);
 }
 
 .project-top {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
   gap: 12px;
 }
 
-.project-meta {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 11.5px;
-  color: var(--muted);
-  margin-bottom: 4px;
-}
-
 .project-item h3 {
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 700;
   color: var(--text);
+}
+
+.year-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--muted);
 }
 
 .live-tag {
   font-family: "JetBrains Mono", monospace;
   font-size: 11px;
   color: var(--live);
-  border: 1px solid rgba(52, 211, 153, 0.35);
-  background: rgba(52, 211, 153, 0.08);
-  padding: 2px 8px;
-  border-radius: 4px;
+  border: 1px solid rgba(45, 212, 191, 0.4);
+  padding: 2px 9px;
+  border-radius: 9999px;
   flex-shrink: 0;
 }
 
 .project-desc {
-  font-size: 14px;
+  font-size: 14.5px;
   color: var(--text-secondary);
-  line-height: 1.6;
+  line-height: 1.62;
   flex: 1;
+  text-shadow: 0 1px 10px rgba(5, 7, 13, 0.9);
 }
 
 .project-tech {
   font-family: "JetBrains Mono", monospace;
   font-size: 12px;
-  color: var(--muted);
+  color: var(--accent-indigo);
 }
 
 .project-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
-  padding-top: 10px;
-  border-top: 1px solid var(--border);
+  gap: 16px;
+  padding-top: 4px;
 }
 
 .project-links a {
@@ -480,7 +510,7 @@ a {
   font-weight: 600;
   text-decoration: none;
   color: var(--muted);
-  transition: color 0.15s ease;
+  transition: color 0.2s ease, transform 0.2s ease;
 }
 
 .project-links a.primary-link {
@@ -489,6 +519,7 @@ a {
 
 .project-links a:hover {
   color: var(--text);
+  transform: translateY(-1px);
 }
 
 /* ==========================================================================
@@ -525,7 +556,7 @@ a {
 .two-col {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 36px;
+  gap: 40px;
 }
 
 .edu-list,
@@ -554,7 +585,7 @@ a {
 .mono-val {
   font-family: "JetBrains Mono", monospace;
   font-size: 12.5px;
-  color: var(--accent);
+  color: var(--live);
 }
 
 .edu-sub,
@@ -572,7 +603,7 @@ a {
    FOOTER / CONTACT
    ========================================================================== */
 .site-footer {
-  padding: 44px 0 48px;
+  padding: 46px 0 52px;
 }
 
 .footer-top {
@@ -608,7 +639,7 @@ a {
   text-decoration: none;
   border-bottom: 1px solid var(--border);
   padding-bottom: 2px;
-  transition: color 0.15s ease, border-color 0.15s ease;
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
 
 .footer-links a:hover {
@@ -635,7 +666,7 @@ a {
 }
 
 .footer-bottom a:hover {
-  color: var(--text);
+  color: var(--accent);
 }
 
 /* ==========================================================================
@@ -679,7 +710,8 @@ a {
     flex-direction: column;
     align-items: stretch;
     gap: 4px;
-    background: var(--bg);
+    background: rgba(5, 7, 13, 0.96);
+    backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--border);
     padding: 12px 24px 18px;
   }
@@ -701,6 +733,7 @@ a {
 
   .projects-grid {
     grid-template-columns: 1fr;
+    gap: 24px;
   }
 
   .skill-row {
@@ -724,9 +757,9 @@ a {
     gap: 14px;
   }
 
-  .portrait-wrap {
-    width: 88px;
-    height: 88px;
+  .portrait-float {
+    width: 96px;
+    height: 96px;
   }
 
   .hero-links {
@@ -738,18 +771,25 @@ a {
     text-align: center;
     padding: 8px;
     border: 1px solid var(--border);
-    border-radius: 7px;
+    border-radius: 9999px;
   }
 
   .metrics-bar {
     grid-template-columns: 1fr;
+    gap: 14px;
   }
 
   .section {
     padding: 34px 0;
   }
+}
 
-  .project-item {
-    padding: 18px;
+@media (prefers-reduced-motion: reduce) {
+  .portrait-float {
+    animation: none;
+  }
+  .floatable,
+  .floatable-subtle {
+    transition: none;
   }
 }

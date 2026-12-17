@@ -12,10 +12,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="STYLE.CSS?v=9">
+    <link rel="stylesheet" href="STYLE.CSS?v=10">
 </head>
 
 <body>
+    <canvas id="three-canvas" aria-hidden="true"></canvas>
+
     <header class="site-header">
         <div class="container header-inner">
             <a href="#top" class="brand">Praveen Pandey</a>
@@ -42,11 +44,11 @@
     </header>
 
     <main id="top" class="container">
-        <!-- HERO / INTRO -->
+        <!-- HERO -->
         <section class="hero">
             <div class="hero-header">
-                <div class="portrait-wrap">
-                    <img src="mypic-removebg-preview.png" alt="Praveen Pandey" width="128" height="128">
+                <div class="portrait-float">
+                    <img src="mypic-removebg-preview.png" alt="Praveen Pandey" width="140" height="140">
                 </div>
                 <div class="hero-identity">
                     <p class="eyebrow">Software Engineer · Noida, UP</p>
@@ -61,29 +63,29 @@
 
             <div class="hero-links">
                 <a href="Praveen_Pandey_v1_SD.pdf" target="_blank" download="Praveen_Pandey_Resume.pdf" class="btn-solid">
-                    Download Resume (PDF)
+                    Resume PDF ⬇
                 </a>
                 <a href="Praveen_Pandey_Resume.html" target="_blank" class="btn-outline">
-                    View Web Resume
+                    Web Resume ↗
                 </a>
                 <a href="https://github.com/PRAVEENPANDEY7" target="_blank" rel="noopener" class="text-link">GitHub ↗</a>
                 <a href="https://www.linkedin.com/in/praveen-pandey-6b781b32b" target="_blank" rel="noopener" class="text-link">LinkedIn ↗</a>
             </div>
 
             <dl class="metrics-bar">
-                <div class="metric-item">
+                <div class="metric-item floatable">
                     <dt>450ms → 15ms</dt>
-                    <dd>PostgreSQL JSONB latency via GIN indexing</dd>
+                    <dd>PostgreSQL JSONB latency (GIN index)</dd>
                 </div>
-                <div class="metric-item">
+                <div class="metric-item floatable">
                     <dt>40+ APIs</dt>
-                    <dd>Production &amp; application REST endpoints</dd>
+                    <dd>Production &amp; project REST endpoints</dd>
                 </div>
-                <div class="metric-item">
+                <div class="metric-item floatable">
                     <dt>30% – 45%</dt>
-                    <dd>Measured SQL &amp; API response speedup</dd>
+                    <dd>SQL &amp; API latency reduction</dd>
                 </div>
-                <div class="metric-item">
+                <div class="metric-item floatable">
                     <dt>15+ Certs</dt>
                     <dd>Databricks, AI/ML &amp; Claude Academy</dd>
                 </div>
@@ -97,14 +99,14 @@
             </div>
 
             <div class="exp-list">
-                <article class="exp-row">
+                <article class="exp-row floatable-subtle">
                     <div class="exp-meta">
                         <p class="exp-period">Jun 2026 – Present</p>
                         <p class="exp-org">Routa Digital India</p>
-                        <p class="exp-stack">PostgreSQL · SQL · Node.js · TypeScript · Redis</p>
+                        <p class="exp-stack">PostgreSQL · Node.js · TypeScript · Redis</p>
                     </div>
                     <div class="exp-body">
-                        <h3>Software Developer <span class="muted-role">/ Backend Developer</span></h3>
+                        <h3>Software Developer</h3>
 
                         <div class="exp-block">
                             <h4>Phishing Simulation &amp; Security-Awareness Platform</h4>
@@ -126,14 +128,14 @@
                     </div>
                 </article>
 
-                <article class="exp-row">
+                <article class="exp-row floatable-subtle">
                     <div class="exp-meta">
                         <p class="exp-period">Sept 2024 – Feb 2025</p>
                         <p class="exp-org">JSpider</p>
-                        <p class="exp-stack">Java · Spring Boot · Hibernate · MySQL · SQL</p>
+                        <p class="exp-stack">Java · Spring Boot · Hibernate · MySQL</p>
                     </div>
                     <div class="exp-body">
-                        <h3>Java Full Stack Development Intern <span class="muted-role">/ Backend Developer</span></h3>
+                        <h3>Java Full Stack Development Intern</h3>
                         <ul>
                             <li>Developed 15+ REST API endpoints across two applications using Spring Boot and Hibernate ORM.</li>
                             <li>Tuned SQL queries and database indexes, improving query response times by approximately 30%.</li>
@@ -144,22 +146,20 @@
             </div>
         </section>
 
-        <!-- PROJECTS -->
+        <!-- PROJECTS (OPEN FLOATING ITEMS, NO CARD BACKGROUNDS) -->
         <section id="projects" class="section">
             <div class="section-head">
                 <h2>Projects</h2>
             </div>
 
             <div class="projects-grid">
-                <article class="project-item">
+                <article class="project-item floatable">
                     <div class="project-top">
-                        <div>
-                            <p class="project-meta">2026 · Full-Stack Software Engineer</p>
-                            <h3>Virtual Restaurant</h3>
-                        </div>
+                        <h3>Virtual Restaurant</h3>
+                        <span class="year-tag">2026</span>
                     </div>
                     <p class="project-desc">
-                        Multi-tenant restaurant management platform supporting QR ordering, kitchen display workflows, billing, analytics, and 8 user roles. Implemented JWT authentication, tenant-scoped authorization, Redis caching, database indexing, and real-time WebSocket order updates (cutting API response times by ~45%).
+                        Multi-tenant restaurant platform with QR ordering, KDS, billing, analytics, 8 roles, JWT auth, Redis caching, and real-time WebSocket order sync (~45% faster API response).
                     </p>
                     <p class="project-tech">Java · Spring Boot · React · MySQL · Redis · WebSockets</p>
                     <div class="project-links">
@@ -167,16 +167,13 @@
                     </div>
                 </article>
 
-                <article class="project-item">
+                <article class="project-item floatable">
                     <div class="project-top">
-                        <div>
-                            <p class="project-meta">2026 · Computer Vision / Frontend Engineer</p>
-                            <h3>COSMIX</h3>
-                        </div>
+                        <h3>COSMIX</h3>
                         <span class="live-tag">Live</span>
                     </div>
                     <p class="project-desc">
-                        AI-powered virtual lipstick try-on studio. Built an interactive real-time shade try-on web app using MediaPipe facial landmarks and Three.js rendering directly in the browser.
+                        AI-powered virtual lipstick try-on web app using MediaPipe facial landmarks and Three.js real-time shade rendering in the browser.
                     </p>
                     <p class="project-tech">React.js · MediaPipe · Three.js</p>
                     <div class="project-links">
@@ -185,16 +182,13 @@
                     </div>
                 </article>
 
-                <article class="project-item">
+                <article class="project-item floatable">
                     <div class="project-top">
-                        <div>
-                            <p class="project-meta">2026 · Frontend / 3D Web Engineer</p>
-                            <h3>Shanker Tea</h3>
-                        </div>
+                        <h3>Shanker Tea</h3>
                         <span class="live-tag">Live</span>
                     </div>
                     <p class="project-desc">
-                        Interactive 3D web storefront combining Three.js and React Three Fiber scenes with GSAP motion choreography for responsive, browser-native 3D product storytelling.
+                        Interactive 3D storefront experience combining Three.js and React Three Fiber scenes with GSAP motion choreography.
                     </p>
                     <p class="project-tech">Next.js · Three.js · React Three Fiber · GSAP</p>
                     <div class="project-links">
@@ -203,15 +197,13 @@
                     </div>
                 </article>
 
-                <article class="project-item">
+                <article class="project-item floatable">
                     <div class="project-top">
-                        <div>
-                            <p class="project-meta">2024 · AI / Automation Engineer</p>
-                            <h3>Guruji AI</h3>
-                        </div>
+                        <h3>Guruji AI</h3>
+                        <span class="year-tag">2024</span>
                     </div>
                     <p class="project-desc">
-                        Intelligent student support chatbot handling 50+ query categories with 85%+ intent classification accuracy. Automated 12+ conversational and routing workflows using n8n and structured prompt engineering; showcased at the AI Agents Hackathon, MNNIT Prayagraj.
+                        NLP student support chatbot handling 50+ query categories with 85%+ intent accuracy and 12+ automated n8n workflows; showcased at AI Agents Hackathon, MNNIT Prayagraj.
                     </p>
                     <p class="project-tech">NLP · n8n · Prompt Engineering</p>
                 </article>
@@ -322,7 +314,8 @@
         </footer>
     </main>
 
-    <script src="SCRIPT.JS?v=3"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="SCRIPT.JS?v=4"></script>
 </body>
 
 </html>
