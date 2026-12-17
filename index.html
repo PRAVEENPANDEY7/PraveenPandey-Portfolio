@@ -2,320 +2,289 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="Praveen Pandey — Software Engineer focused on backend systems, PostgreSQL optimization, Java (Spring Boot), Node.js, TypeScript, and React.js.">
+        content="Praveen Pandey - Software Engineer | Java Backend Developer | Full Stack Developer | Portfolio">
+    <meta name="keywords"
+        content="Praveen Pandey, Software Engineer, Java Backend Developer, Spring Boot, React, Node.js, MERN, AI Automation, Portfolio">
     <meta name="author" content="Praveen Pandey">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="index, follow">
-    <title>Praveen Pandey — Software Engineer</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="STYLE.CSS?v=10">
+    <title>Praveen Pandey | Portfolio</title>
+    <link rel="stylesheet" href="STYLE.CSS?v=7">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
-    <canvas id="three-canvas" aria-hidden="true"></canvas>
 
-    <header class="site-header">
-        <div class="container header-inner">
-            <a href="#top" class="brand">Praveen Pandey</a>
+    <!-- PARTICLE BACKGROUND -->
+    <div id="particles-js"></div>
 
-            <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                    <line x1="3" y1="6" x2="21" y2="6"></line>
-                    <line x1="3" y1="12" x2="21" y2="12"></line>
-                    <line x1="3" y1="18" x2="21" y2="18"></line>
-                </svg>
-            </button>
-
-            <nav class="site-nav" id="site-nav">
-                <a href="#experience">Experience</a>
-                <a href="#projects">Projects</a>
+    <header class="nav-pill-wrapper">
+        <div class="nav-pill">
+            <div class="nav-left">
+                <div class="avatar-badge">PP</div>
+                <span class="nav-name">Praveen Pandey</span>
+            </div>
+            <nav class="nav-links">
+                <a href="#about">About</a>
+                <a href="#experience">Work</a>
                 <a href="#skills">Skills</a>
-                <a href="#credentials">Education</a>
+                <a href="Praveen_Pandey_v1_SD.pdf" target="_blank" download="Praveen_Pandey_Resume.pdf" class="nav-resume-btn">Resume PDF <span class="arrow">⬇</span></a>
                 <a href="#contact">Contact</a>
-                <a href="Praveen_Pandey_v1_SD.pdf" target="_blank" download="Praveen_Pandey_Resume.pdf" class="nav-cta">
-                    Resume PDF
-                </a>
             </nav>
         </div>
     </header>
 
-    <main id="top" class="container">
-        <!-- HERO -->
-        <section class="hero">
-            <div class="hero-header">
-                <div class="portrait-float">
-                    <img src="mypic-removebg-preview.png" alt="Praveen Pandey" width="140" height="140">
+    <section class="hero" id="about">
+
+        <div class="profile-card">
+            <img src="mypic-removebg-preview.png" alt="Praveen Pandey">
+        </div>
+
+        <div class="summary-card">
+            <h1>✨ SELF-SUMMARY ✨</h1>
+            <h2>Praveen Pandey</h2>
+            <p id="typed-text"></p>
+            <div id="summary-text" class="summary-text collapsed">
+                <p>Software Engineer experienced in building scalable backend services and full-stack web applications using Java (Spring Boot), Node.js, TypeScript, and React.js. Strong in RESTful API design, RBAC security, relational database optimization (PostgreSQL, MySQL), and Redis caching—cutting PostgreSQL JSONB query latency from 450ms to 15ms and improving SQL query performance by 30% in production and project workloads.</p>
+                <p>Currently working as a Software Developer at Routa Digital India, engineering PostgreSQL data layers across 8+ backend modules, GIN-indexed JSONB queries, Redis-backed RBAC caching, and REST APIs for production platforms and WorkSync.</p>
+                <p>Experienced across database design, schema optimization, Spring Boot, Hibernate, and AI-assisted automation workflows—focused on clean architecture, low-latency backends, and reliable software delivery.</p>
+            </div>
+            <button id="read-more-btn" class="read-more-btn">Read More ✨</button>
+            <span class="location">📍 Noida, UP</span>
+        </div>
+
+    </section>
+
+    <section class="grid-section" id="experience">
+
+        <div class="card">
+            <h3>Work Experience</h3>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <p class="role-dates">Jun 2026 – Present</p>
+                        <p class="role-title">Software Developer</p>
+                        <p class="role-company">Routa Digital India · Software Engineer / Backend Developer</p>
+                        <p class="role-desc">
+                            <strong>• Phishing Simulation &amp; Security-Awareness Platform:</strong> Engineered PostgreSQL data layers across 8+ backend modules; optimized JSONB queries using GIN indexing (450ms → 15ms); implemented Redis-backed RBAC caching and built 25+ REST APIs (PostgreSQL, Node.js, TypeScript, Redis).<br>
+                            <strong>• WorkSync – Jira-Style Project Management Tool (In Progress):</strong> Architecting modular backend services and RESTful APIs for sprint planning, task lifecycle state transitions, issue tracking, normalized relational schemas, and multi-level RBAC policies.
+                        </p>
+                    </div>
                 </div>
-                <div class="hero-identity">
-                    <p class="eyebrow">Software Engineer · Noida, UP</p>
-                    <h1>Praveen Pandey</h1>
-                    <p class="role-line">Backend &amp; Full-Stack Developer — Java, Node.js, TypeScript, PostgreSQL, React</p>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <p class="role-dates">Sept 2024 – Feb 2025</p>
+                        <p class="role-title">Java Full Stack Development Intern</p>
+                        <p class="role-company">JSpider · Backend Developer</p>
+                        <p class="role-desc">
+                            • Developed 15+ REST API endpoints across two applications using Spring Boot and Hibernate ORM.<br>
+                            • Tuned SQL queries and database indexes, improving query response times by approximately 30%.<br>
+                            • Designed relational schemas, integrated MySQL, and implemented core backend service workflows.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" id="education">
+            <h3>Education &amp; Academic Scores</h3>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <p class="edu-dates">Aug 2022 – Aug 2026</p>
+                        <p class="edu-degree">B.Tech — Computer Science Engineering</p>
+                        <p class="edu-school">Prayag Institute of Technology &amp; Management, AKTU University</p>
+                        <p class="edu-grade">CGPA: 7.74 / 10</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <p class="edu-dates">2018 – 2021</p>
+                        <p class="edu-degree">Senior Secondary (12th) &amp; Secondary (10th)</p>
+                        <p class="edu-school">Mangala Prasad Inter College / UP Board</p>
+                        <p class="edu-grade">12th: 82.0% &nbsp;·&nbsp; 10th: 78.0%</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" id="skills">
+            <h3>Technical Skill Proficiencies</h3>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <p class="role-title">Databases</p>
+                        <p class="role-desc">MySQL · PostgreSQL · Redis · MongoDB</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <p class="role-title">SQL &amp; Database Concepts</p>
+                        <p class="role-desc">SQL Query Writing · Database Design · Schema Design · Query Optimization · Database Indexing · PostgreSQL JSONB · GIN Indexing</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <p class="role-title">Programming Languages</p>
+                        <p class="role-desc">Java · JavaScript · TypeScript · SQL</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <p class="role-title">Backend Technologies</p>
+                        <p class="role-desc">Spring Boot · Hibernate · Node.js · Express.js · REST APIs · WebSockets</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <p class="role-title">Frontend, 3D &amp; Developer Tools</p>
+                        <p class="role-desc">React.js · Next.js · Three.js · React Three Fiber · GSAP · MediaPipe · Git · GitHub · GitLab · Postman</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" id="certifications">
+            <h3>Certifications &amp; Achievements</h3>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <p class="role-title">Databricks &amp; AI/ML</p>
+                        <p class="role-desc">Databricks Fundamentals Accreditation · Databricks Get Started Days (Data Engineering + SQL Analytics &amp; BI) · AI Agent Fundamentals · Advanced MLOps</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <p class="role-title">Claude Academy &amp; Tech (11+ Completed)</p>
+                        <p class="role-desc">Deploying Claude Enterprise with Confidence · MCP: Advanced Topics · Intro to Evals · Claude Code in Action · Prompt Engineering · Software Testing · AI Workflows &amp; Agents</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <p class="role-title">Hackathons &amp; Programs</p>
+                        <p class="role-desc">AI Agents Hackathon (MNNIT Prayagraj) – Finalist / Participant | Advanced MDP – MNNIT Prayagraj</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="projects" id="projects">
+
+        <h2>🚀 Projects</h2>
+
+        <div class="project-container">
+
+            <div class="project-card">
+                <div class="front">
+                    <h3>Virtual Restaurant (VR)</h3>
+                    <p style="font-size:12px; color:#a0aab8; margin-top:6px;">2026</p>
+                </div>
+                <div class="back">
+                    <p> • Built a multi-tenant management platform supporting QR ordering, kitchen display workflows, billing, analytics, and 8 user roles.</p>
+                    <p> • Implemented JWT authentication, tenant-scoped authorization, Redis caching, and database indexing.</p>
+                    <p> • Delivered real-time WebSocket order updates and reduced API response times by approximately 45%.</p>
+                    <p><strong>Tech:</strong> Java, Spring Boot, React, MySQL, Redis, WebSockets</p>
+                    <p style="margin-top: 6px;"><a href="https://github.com/PRAVEENPANDEY7/VR" target="_blank" class="project-link">View GitHub Code ↗</a></p>
                 </div>
             </div>
 
-            <p class="bio">
-                Software Engineer experienced in building scalable backend services and full-stack web applications using Java (Spring Boot), Node.js, TypeScript, and React.js. Strong in RESTful API design, RBAC security, relational database optimization (PostgreSQL, MySQL), and Redis caching—cutting PostgreSQL JSONB query latency from 450ms to 15ms and improving SQL query performance by 30% in production and project workloads.
-            </p>
+            <div class="project-card">
+                <div class="front">
+                    <h3>Guruji AI — Intelligent Student Support Chatbot</h3>
+                    <p style="font-size:12px; color:#a0aab8; margin-top:6px;">2024</p>
+                </div>
+                <div class="back">
+                    <p> • Built an NLP-driven support chatbot handling 50+ query categories with 85%+ intent classification accuracy.</p>
+                    <p> • Automated 12+ conversational and routing workflows using n8n and structured prompt engineering.</p>
+                    <p> • Showcased the solution at the AI Agents Hackathon, MNNIT Prayagraj.</p>
+                    <p><strong>Tech:</strong> NLP, n8n, Prompt Engineering</p>
+                </div>
+            </div>
 
-            <div class="hero-links">
-                <a href="Praveen_Pandey_v1_SD.pdf" target="_blank" download="Praveen_Pandey_Resume.pdf" class="btn-solid">
-                    Resume PDF ⬇
+            <div class="project-card">
+                <div class="front">
+                    <h3>COSMIX — AI-Powered Virtual Lipstick Try-On</h3>
+                    <p style="font-size:12px; color:#a0aab8; margin-top:6px;">2026</p>
+                </div>
+                <div class="back">
+                    <p> • Built an interactive real-time shade try-on web app using MediaPipe facial landmarks and Three.js rendering.</p>
+                    <p><strong>Role:</strong> Computer Vision / Frontend Engineer</p>
+                    <p><strong>Tech:</strong> React.js, MediaPipe, Three.js</p>
+                    <p style="margin-top: 6px;">
+                        <a href="https://cosmix-ai-virtual-makeup-studio.vercel.app/" target="_blank" class="project-link">Live Demo: COSMIX ↗</a>
+                        &nbsp;|&nbsp;
+                        <a href="https://github.com/PRAVEENPANDEY7/COSMIX-AI-Virtual-Makeup-Studio" target="_blank" class="project-link">GitHub ↗</a>
+                    </p>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="front">
+                    <h3>Shanker Tea — Interactive 3D Web Experience</h3>
+                    <p style="font-size:12px; color:#a0aab8; margin-top:6px;">2026</p>
+                </div>
+                <div class="back">
+                    <p> • Developed an interactive 3D storefront experience combining Three.js scenes with GSAP motion choreography.</p>
+                    <p><strong>Role:</strong> Frontend / 3D Web Engineer</p>
+                    <p><strong>Tech:</strong> Next.js, Three.js, React Three Fiber, GSAP</p>
+                    <p style="margin-top: 6px;">
+                        <a href="https://praveenpandey7.github.io/3D-Websites/" target="_blank" class="project-link">Live Demo: Shanker Tea ↗</a>
+                        &nbsp;|&nbsp;
+                        <a href="https://github.com/PRAVEENPANDEY7/3D-Websites" target="_blank" class="project-link">GitHub ↗</a>
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="contact" id="contact">
+
+        <h2>📬 Contact Me</h2>
+
+        <div class="contact-container">
+
+            <a href="tel:+916389104248">📞 +91 63891 04248</a>
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=pravinpandey2006@gmail.com" target="_blank">📧
+                Email</a>
+            <a href="https://github.com/PRAVEENPANDEY7" target="_blank">💻 GitHub</a>
+            <a href="https://linkedin.com/in/praveen-pandey-6b781b32b" target="_blank">🔗 LinkedIn</a>
+            <a href="Praveen_Pandey_v1_SD.pdf" target="_blank" download="Praveen_Pandey_Resume.pdf">📄 Resume (PDF)</a>
+            <a href="Praveen_Pandey_Resume.html" target="_blank">🌐 Web Resume</a>
+            <a href="https://instagram.com/it_is_pandey_07" target="_blank">📸 Instagram</a>
+        </div>
+        <!-- Separate Line -->
+        <div class="contact-footer">
+            <h2>Let's work <span>together.</span></h2>
+            <div class="another-portfolio-wrapper">
+                <a href="https://glass-port-flex.lovable.app" target="_blank" class="another-portfolio-btn">
+                    ✨ Explore Interactive Full-Stack Portfolio ↗
                 </a>
-                <a href="Praveen_Pandey_Resume.html" target="_blank" class="btn-outline">
-                    Web Resume ↗
-                </a>
-                <a href="https://github.com/PRAVEENPANDEY7" target="_blank" rel="noopener" class="text-link">GitHub ↗</a>
-                <a href="https://www.linkedin.com/in/praveen-pandey-6b781b32b" target="_blank" rel="noopener" class="text-link">LinkedIn ↗</a>
             </div>
-
-            <dl class="metrics-bar">
-                <div class="metric-item floatable">
-                    <dt>450ms → 15ms</dt>
-                    <dd>PostgreSQL JSONB latency (GIN index)</dd>
-                </div>
-                <div class="metric-item floatable">
-                    <dt>40+ APIs</dt>
-                    <dd>Production &amp; project REST endpoints</dd>
-                </div>
-                <div class="metric-item floatable">
-                    <dt>30% – 45%</dt>
-                    <dd>SQL &amp; API latency reduction</dd>
-                </div>
-                <div class="metric-item floatable">
-                    <dt>15+ Certs</dt>
-                    <dd>Databricks, AI/ML &amp; Claude Academy</dd>
-                </div>
-            </dl>
-        </section>
-
-        <!-- EXPERIENCE -->
-        <section id="experience" class="section">
-            <div class="section-head">
-                <h2>Experience</h2>
-            </div>
-
-            <div class="exp-list">
-                <article class="exp-row floatable-subtle">
-                    <div class="exp-meta">
-                        <p class="exp-period">Jun 2026 – Present</p>
-                        <p class="exp-org">Routa Digital India</p>
-                        <p class="exp-stack">PostgreSQL · Node.js · TypeScript · Redis</p>
-                    </div>
-                    <div class="exp-body">
-                        <h3>Software Developer</h3>
-
-                        <div class="exp-block">
-                            <h4>Phishing Simulation &amp; Security-Awareness Platform</h4>
-                            <ul>
-                                <li>Engineered PostgreSQL data layers across 8+ backend modules to manage structured application and simulation state.</li>
-                                <li>Optimized PostgreSQL JSONB queries using GIN indexing, reducing query execution time from 450ms to 15ms.</li>
-                                <li>Implemented Redis-backed RBAC caching and database-driven permission checks for low-latency authorization.</li>
-                                <li>Built and maintained 25+ REST APIs encapsulating core business logic and transactional database operations.</li>
-                            </ul>
-                        </div>
-
-                        <div class="exp-block">
-                            <h4>WorkSync — Jira-Style Project Management Tool <span class="inline-note">(In Progress)</span></h4>
-                            <ul>
-                                <li>Architecting modular backend services and RESTful APIs for sprint planning, task lifecycle state transitions, and issue tracking.</li>
-                                <li>Designing normalized relational schemas and multi-level Role-Based Access Control (RBAC) policies.</li>
-                            </ul>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="exp-row floatable-subtle">
-                    <div class="exp-meta">
-                        <p class="exp-period">Sept 2024 – Feb 2025</p>
-                        <p class="exp-org">JSpider</p>
-                        <p class="exp-stack">Java · Spring Boot · Hibernate · MySQL</p>
-                    </div>
-                    <div class="exp-body">
-                        <h3>Java Full Stack Development Intern</h3>
-                        <ul>
-                            <li>Developed 15+ REST API endpoints across two applications using Spring Boot and Hibernate ORM.</li>
-                            <li>Tuned SQL queries and database indexes, improving query response times by approximately 30%.</li>
-                            <li>Designed relational schemas, integrated MySQL, and implemented core backend service workflows.</li>
-                        </ul>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <!-- PROJECTS (OPEN FLOATING ITEMS, NO CARD BACKGROUNDS) -->
-        <section id="projects" class="section">
-            <div class="section-head">
-                <h2>Projects</h2>
-            </div>
-
-            <div class="projects-grid">
-                <article class="project-item floatable">
-                    <div class="project-top">
-                        <h3>Virtual Restaurant</h3>
-                        <span class="year-tag">2026</span>
-                    </div>
-                    <p class="project-desc">
-                        Multi-tenant restaurant platform with QR ordering, KDS, billing, analytics, 8 roles, JWT auth, Redis caching, and real-time WebSocket order sync (~45% faster API response).
-                    </p>
-                    <p class="project-tech">Java · Spring Boot · React · MySQL · Redis · WebSockets</p>
-                    <div class="project-links">
-                        <a href="https://github.com/PRAVEENPANDEY7/VR" target="_blank" rel="noopener">Repository ↗</a>
-                    </div>
-                </article>
-
-                <article class="project-item floatable">
-                    <div class="project-top">
-                        <h3>COSMIX</h3>
-                        <span class="live-tag">Live</span>
-                    </div>
-                    <p class="project-desc">
-                        AI-powered virtual lipstick try-on web app using MediaPipe facial landmarks and Three.js real-time shade rendering in the browser.
-                    </p>
-                    <p class="project-tech">React.js · MediaPipe · Three.js</p>
-                    <div class="project-links">
-                        <a href="https://cosmix-ai-virtual-makeup-studio.vercel.app/" target="_blank" rel="noopener" class="primary-link">Live Demo ↗</a>
-                        <a href="https://github.com/PRAVEENPANDEY7/COSMIX-AI-Virtual-Makeup-Studio" target="_blank" rel="noopener">Source ↗</a>
-                    </div>
-                </article>
-
-                <article class="project-item floatable">
-                    <div class="project-top">
-                        <h3>Shanker Tea</h3>
-                        <span class="live-tag">Live</span>
-                    </div>
-                    <p class="project-desc">
-                        Interactive 3D storefront experience combining Three.js and React Three Fiber scenes with GSAP motion choreography.
-                    </p>
-                    <p class="project-tech">Next.js · Three.js · React Three Fiber · GSAP</p>
-                    <div class="project-links">
-                        <a href="https://praveenpandey7.github.io/3D-Websites/" target="_blank" rel="noopener" class="primary-link">Live Demo ↗</a>
-                        <a href="https://github.com/PRAVEENPANDEY7/3D-Websites" target="_blank" rel="noopener">Source ↗</a>
-                    </div>
-                </article>
-
-                <article class="project-item floatable">
-                    <div class="project-top">
-                        <h3>Guruji AI</h3>
-                        <span class="year-tag">2024</span>
-                    </div>
-                    <p class="project-desc">
-                        NLP student support chatbot handling 50+ query categories with 85%+ intent accuracy and 12+ automated n8n workflows; showcased at AI Agents Hackathon, MNNIT Prayagraj.
-                    </p>
-                    <p class="project-tech">NLP · n8n · Prompt Engineering</p>
-                </article>
-            </div>
-        </section>
-
-        <!-- TECHNICAL SKILLS -->
-        <section id="skills" class="section">
-            <div class="section-head">
-                <h2>Technical Skills</h2>
-            </div>
-
-            <dl class="skills-table">
-                <div class="skill-row">
-                    <dt>Databases</dt>
-                    <dd>MySQL, PostgreSQL, Redis, MongoDB</dd>
-                </div>
-                <div class="skill-row">
-                    <dt>SQL &amp; Database Concepts</dt>
-                    <dd>SQL Query Writing, Database Design, Schema Design, Query Optimization, Database Indexing, PostgreSQL JSONB, GIN Indexing</dd>
-                </div>
-                <div class="skill-row">
-                    <dt>Programming Languages</dt>
-                    <dd>Java, JavaScript, TypeScript, SQL</dd>
-                </div>
-                <div class="skill-row">
-                    <dt>Backend Technologies</dt>
-                    <dd>Spring Boot, Hibernate, Node.js, Express.js, REST APIs, WebSockets</dd>
-                </div>
-                <div class="skill-row">
-                    <dt>Frontend &amp; 3D</dt>
-                    <dd>React.js, Next.js, Three.js, React Three Fiber, GSAP, MediaPipe</dd>
-                </div>
-                <div class="skill-row">
-                    <dt>Developer Tools</dt>
-                    <dd>Git, GitHub, GitLab, Postman</dd>
-                </div>
-            </dl>
-        </section>
-
-        <!-- EDUCATION & CREDENTIALS -->
-        <section id="credentials" class="section">
-            <div class="two-col">
-                <div>
-                    <div class="section-head">
-                        <h2>Education</h2>
-                    </div>
-                    <div class="edu-list">
-                        <div class="edu-item">
-                            <div class="edu-top">
-                                <h3>Prayag Institute of Technology &amp; Management, AKTU University</h3>
-                                <span class="mono-val">CGPA: 7.74 / 10</span>
-                            </div>
-                            <p class="edu-sub">B.Tech — Computer Science Engineering · Aug 2022 – Aug 2026</p>
-                        </div>
-                        <div class="edu-item">
-                            <div class="edu-top">
-                                <h3>Mangala Prasad Inter College, UP Board</h3>
-                                <span class="mono-val">82% (12th) · 78% (10th)</span>
-                            </div>
-                            <p class="edu-sub">Senior Secondary &amp; Secondary School · 2018 – 2021</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div>
-                    <div class="section-head">
-                        <h2>Certifications &amp; Achievements</h2>
-                    </div>
-                    <div class="cert-list">
-                        <div class="cert-item">
-                            <h3>Databricks &amp; AI/ML</h3>
-                            <p>Databricks Fundamentals Accreditation; Databricks Get Started Days (Data Engineering + SQL Analytics &amp; BI); AI Agent Fundamentals; Advanced MLOps.</p>
-                        </div>
-                        <div class="cert-item">
-                            <h3>Claude Academy &amp; Tech (11+ Completed)</h3>
-                            <p>Deploying Claude Enterprise with Confidence; MCP: Advanced Topics; Intro to Evals; Claude Code in Action; Prompt Engineering; Software Testing; AI Workflows &amp; Agents.</p>
-                        </div>
-                        <div class="cert-item">
-                            <h3>Hackathons &amp; Programs</h3>
-                            <p>AI Agents Hackathon (MNNIT Prayagraj) — Finalist / Participant · Advanced MDP — MNNIT Prayagraj.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- CONTACT / FOOTER -->
-        <footer id="contact" class="site-footer">
-            <div class="footer-top">
-                <div>
-                    <h2>Contact</h2>
-                    <p class="footer-note">Noida, UP · Open to Backend &amp; Full-Stack Software Engineering roles.</p>
-                </div>
-                <div class="footer-links">
-                    <a href="mailto:pravinpandey2006@gmail.com">pravinpandey2006@gmail.com</a>
-                    <a href="tel:+916389104248">+91 63891 04248</a>
-                    <a href="https://github.com/PRAVEENPANDEY7" target="_blank" rel="noopener">GitHub ↗</a>
-                    <a href="https://www.linkedin.com/in/praveen-pandey-6b781b32b" target="_blank" rel="noopener">LinkedIn ↗</a>
-                    <a href="https://instagram.com/it_is_pandey_07" target="_blank" rel="noopener">Instagram ↗</a>
-                    <a href="https://glass-port-flex.lovable.app" target="_blank" rel="noopener">Interactive Portfolio ↗</a>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <span>© 2026 Praveen Pandey</span>
-                <a href="Praveen_Pandey_v1_SD.pdf" target="_blank" download="Praveen_Pandey_Resume.pdf">Praveen_Pandey_v1_SD.pdf</a>
-            </div>
-        </footer>
-    </main>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
-    <script src="SCRIPT.JS?v=4"></script>
+            <p>© 2026 Praveen Pandey. All Rights Reserved.</p>
+        </div>
+    </section>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="SCRIPT.JS"></script>
 </body>
 
 </html>
